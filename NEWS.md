@@ -1,4 +1,6 @@
-# important (development version)
+# important 0.2.2
+
+Update the required version for the S7 package (per CRAN notification). 
 
 # important 0.2.1
 
