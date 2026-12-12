@@ -15,12 +15,12 @@ Source:
 [`DESCRIPTION`](https://github.com/tidymodels/important/blob/main/DESCRIPTION)
 
 Kuhn M (2026). *important: Supervised Feature Selection*. R package
-version 0.2.1.9000, <https://important.tidymodels.org/>.
+version 0.2.2.9000, <https://important.tidymodels.org/>.
 
     @Manual{,
       title = {important: Supervised Feature Selection},
       author = {Max Kuhn},
       year = {2026},
-      note = {R package version 0.2.1.9000},
+      note = {R package version 0.2.2.9000},
       url = {https://important.tidymodels.org/},
     }

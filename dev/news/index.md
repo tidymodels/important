@@ -2,6 +2,12 @@
 
 ## important (development version)
 
+## important 0.2.2
+
+CRAN release: 2026-12-12
+
+Update the required version for the S7 package (per CRAN notification).
+
 ## important 0.2.1
 
 CRAN release: 2025-10-06
