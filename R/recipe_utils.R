@@ -7,10 +7,10 @@ extract_score_names <- function(x, call = rlang::caller_env()) {
     x <- rlang::quo_get_expr(x)
   }
   res <- all.vars(x)
-  check_score_names(res, call)
+  check_score_names(res, call = call)
 }
 
-check_score_names <- function(x, call) {
+check_score_names <- function(x, call = rlang::caller_env()) {
   x <- unique(x)
   res <- grep("^score_", x, value = TRUE)
   if (length(res) == 0) {
@@ -20,11 +20,14 @@ check_score_names <- function(x, call) {
 }
 
 # TODO this should go into recipes
-pull_outcome_column_name <- function(x) {
+pull_outcome_column_name <- function(x, call = rlang::caller_env()) {
   outcome_name <- x$variable[x$role == "outcome"]
   num_outcomes <- length(outcome_name)
   if (num_outcomes != 1) {
-    cli::cli_abort("One column should have a role of {.val outcome}.")
+    cli::cli_abort(
+      "One column should have a role of {.val outcome}.",
+      call = call
+    )
   }
   outcome_name
 }

@@ -1,5 +1,9 @@
 # Code to make the calls sequentially or in parallel
-parallel_cl <- function(framework = "sequential", arg) {
+parallel_cl <- function(
+  framework = "sequential",
+  arg,
+  call = rlang::caller_env()
+) {
   cl <- match.call()
 
   base_fn <- fns[[framework]]
@@ -26,7 +30,7 @@ parallel_cl <- function(framework = "sequential", arg) {
     )
 
   if (framework == "future") {
-    rlang::check_installed(c("future", "future.apply"))
+    rlang::check_installed(c("future", "future.apply"), call = call)
     iter_cl <- rlang::call_modify(
       iter_cl,
       !!!base_args,
@@ -34,7 +38,7 @@ parallel_cl <- function(framework = "sequential", arg) {
       future.seed = TRUE
     )
   } else if (framework == "mirai") {
-    rlang::check_installed("mirai")
+    rlang::check_installed("mirai", call = call)
     iter_cl <- rlang::call_modify(iter_cl, .args = base_args)
   } else {
     iter_cl <- rlang::call_modify(iter_cl, !!!base_args)

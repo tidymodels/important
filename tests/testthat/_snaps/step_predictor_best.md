@@ -107,3 +107,12 @@
       Caused by error in `prep()`:
       ! `prop_terms` must be a number between 2.22044604925031e-16 and 1, not the number 2.
 
+# missing outcome errors in prep()
+
+    Code
+      prep(step_predictor_best(recipe(~., mtcars), all_predictors(), score = "cor_pearson"))
+    Condition
+      Error in `step_predictor_best()`:
+      Caused by error in `prep()`:
+      ! One column should have a role of "outcome".
+

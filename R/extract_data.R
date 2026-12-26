@@ -6,7 +6,12 @@ forge_predictors <- function(new_data, workflow) {
 
 # TODO case weights
 # TODO use original data if not available in workflow
-extract_data_original <- function(wflow, data, ...) {
+extract_data_original <- function(
+  wflow,
+  data,
+  ...,
+  call = rlang::caller_env()
+) {
   if (!tibble::is_tibble(data)) {
     data <- tibble::as_tibble(data)
   }
@@ -20,7 +25,7 @@ extract_data_original <- function(wflow, data, ...) {
   ptypes <- purrr::list_cbind(unname(ptypes))
   col_names <- colnames(ptypes)
   data <- data[, col_names]
-  hardhat::scream(data, ptypes)
+  hardhat::scream(data, ptypes, call = call)
 }
 
 extract_data_derived <- function(

@@ -266,3 +266,12 @@ test_that("0 and 1 rows data work in bake method", {
     0L
   )
 })
+
+test_that("missing outcome errors in prep()", {
+  expect_snapshot(
+    recipe(~., mtcars) |>
+      step_predictor_desirability(all_predictors(), score = goals) |>
+      prep(),
+    error = TRUE
+  )
+})
