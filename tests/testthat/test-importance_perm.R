@@ -909,3 +909,35 @@ test_that("importance_perm() function - censored regression", {
   )
   expect_equal(res_derv$n, rep(3, 10L))
 })
+
+test_that("importance_perm() and predictions() thread call for postprocessor error", {
+  w_post <- reg_r_fit
+  w_post$post$actions <- list(dummy = 1)
+
+  expect_snapshot(
+    importance_perm(
+      wflow = w_post,
+      data = CO2_ex,
+      metrics = reg_mtr,
+      type = "derived",
+      size = 20,
+      times = 1
+    ),
+    error = TRUE
+  )
+
+  derived_predictors <-
+    reg_r_fit |>
+    extract_recipe() |>
+    recipes::bake(head(CO2_ex), recipes::all_predictors())
+
+  expect_snapshot(
+    important:::predictions(
+      w_post,
+      derived_predictors,
+      type = "derived",
+      eval_time = NULL
+    ),
+    error = TRUE
+  )
+})

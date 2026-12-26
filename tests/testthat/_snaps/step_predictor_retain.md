@@ -99,3 +99,13 @@
       Caused by error in `prep()`:
       ! The following argument was specified but does not exist: `threshold`.
 
+# missing outcome errors in prep()
+
+    Code
+      prep(step_predictor_retain(recipe(~., mtcars), all_predictors(), score = abs(
+        cor_pearson) >= 0.75))
+    Condition
+      Error in `step_predictor_retain()`:
+      Caused by error in `prep()`:
+      ! One column should have a role of "outcome".
+

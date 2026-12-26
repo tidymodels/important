@@ -132,6 +132,9 @@ importance_perm <- function(
     cli::cli_abort("The workflow in {.arg wflow} should be trained.")
   }
   type <- rlang::arg_match(type, c("original", "derived"))
+  if (type == "derived") {
+    check_post(wflow)
+  }
   metrics <- tune::check_metrics_arg(metrics, wflow)
   pkgs <- required_pkgs(wflow)
   pkgs <- c("important", "tune", "yardstick", pkgs)
@@ -378,9 +381,12 @@ predictions <- function(wflow, new_data, type, eval_time) {
   preds
 }
 
-check_post <- function(x) {
-	if (!identical(names(x$post$actions), character(0))) {
-		cli::cli_abort("{.pkg important} does not currently support postprocessors.")
-	}
-	invisible(NULL)
+check_post <- function(x, call = rlang::caller_env()) {
+  if (!identical(names(x$post$actions), character(0))) {
+    cli::cli_abort(
+      "{.pkg important} does not currently support postprocessors.",
+      call = call
+    )
+  }
+  invisible(NULL)
 }

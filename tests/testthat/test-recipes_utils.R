@@ -47,3 +47,19 @@ test_that("Find score objects in an expression or quosure", {
 	)
 
 })
+
+test_that("recipe helpers thread caller call to errors", {
+	caller_check_scores <- function(x) {
+		important:::check_score_names(x)
+	}
+	caller_pull_outcome <- function(x) {
+		important:::pull_outcome_column_name(x)
+	}
+
+	expect_snapshot(important:::check_score_names("not_a_score"), error = TRUE)
+	expect_snapshot(caller_check_scores("not_a_score"), error = TRUE)
+	expect_snapshot(
+		caller_pull_outcome(tibble::tibble(variable = "x", role = "predictor")),
+		error = TRUE
+	)
+})
